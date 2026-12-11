@@ -1,0 +1,29 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "bagelman47.silly-popups",
+	"name": "Silly Popups",
+	"version": "v1.0.0",
+	"developer": "Bagelman47",
+	"description": "trust me you need the sillies",
+	"tags": [
+		"joke",
+		"offline"
+	],
+	"dependencies": {
+		"capeling.soggy-mod": ">=v1.2.0"
+	},
+	"resources": {
+		"files": [
+			"resources/glaceir.mp3"
+		],
+		"sprites": [
+			"resources/soggyDialogue_003.png"
+		]
+	}
+}
