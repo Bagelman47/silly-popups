@@ -4,11 +4,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-# Build with clang-cl when using the Visual Studio generator (geode build).
-# MSVC fails to compile Geode 6's headers.
+# Uncomment if you have devkitPro and Clang for Visual Studio
+#[[
 if (CMAKE_GENERATOR MATCHES "Visual Studio")
     set(CMAKE_GENERATOR_TOOLSET ClangCL)
 endif()
+#]]
 
 project(SillyPopups VERSION 1.0.0)
 
