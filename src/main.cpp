@@ -24,7 +24,7 @@ static constexpr auto SOGGY_BUTTON_ID = "capeling.soggy-mod/soggy-button";
 // Portraits work like RobTop's: each DialogObject has a portrait number and GD
 // loads dialogIcon_<number>.png from the texture cache. While the soggy
 // dialogue is open, any dialogIcon_ image GD asks for is answered with
-// soggyDialogue_003.png. (A made-up portrait number doesn't work: GD falls
+// soggyDialogue.png. (A made-up portrait number doesn't work: GD falls
 // back to one of its own portraits without asking for the file.)
 static constexpr auto SOG_CHARACTER = "soggy";
 static constexpr auto SOG_TEXT = "you will now be sogged";
@@ -40,9 +40,9 @@ class $modify(SogTextureCache, CCTextureCache) {
 			static bool logged = false;
 			if (!logged) {
 				logged = true;
-				log::info("GD asked for {}; giving it soggyDialogue_003.png", path);
+				log::info("GD asked for {}; giving it soggyDialogue.png", path);
 			}
-			return CCTextureCache::addImage("soggyDialogue_003.png"_spr, skipSuffix);
+			return CCTextureCache::addImage("soggyDialogue.png"_spr, skipSuffix);
 		}
 		return CCTextureCache::addImage(path, skipSuffix);
 	}
