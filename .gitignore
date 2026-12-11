@@ -71,5 +71,11 @@ Testing/
 *.geode
 
 # windows system files
-desktop.ini
-Thumbs.db
+[Dd]esktop.ini
+[Tt]humbs.db
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
