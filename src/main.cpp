@@ -1,4 +1,4 @@
-#include <Geode/Geode.hpp>
+ #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
@@ -187,6 +187,8 @@ struct LevelConfirm {
 	int levelID;
 	char const* title;
 	char const* text;
+	// If true, text is ignored and built from your best % on the level.
+	bool bestPercent = false;
 };
 
 static constexpr LevelConfirm LEVEL_CONFIRMS[] = {
@@ -197,8 +199,7 @@ static constexpr LevelConfirm LEVEL_CONFIRMS[] = {
 	{ 39387387, "idk lmfao",
 		"bro this level is free are you sure you wanna play it?" },
 	// "Bloodbath" by Riot
-	{ 10565740, "idk lmfao",
-		"are you sure you wanna play this because you are NOT beating it vro" },
+	{ 10565740, "idk lmfao", "", true },
 	// "GRIEF" by IcEDCave
 	{ 149992717, "idk lmfao",
 		"are you sure you wanna play this cause you wouldn't beat this not even in a million years"},
@@ -209,8 +210,7 @@ static constexpr LevelConfirm LEVEL_CONFIRMS[] = {
 	{ 148598469, "idk lmfao",
 		"do you actually think you are beating a top 2"},
 	// "Slaughterhouse" by IcEDCave
-	{ 27690100, "idk lmfao",
-		"are you sure you wanna play this level because you can't even get past 5% in this level"},
+	{ 27690100, "idk lmfao", "", true },
 	// "Amethyst" by iMist
 	{ 119550490, "idk lmfao",
 		"are you sure you wanna play this because there is no way you are beating a top 5"},
@@ -253,9 +253,17 @@ class $modify(ConfirmLevelInfoLayer, LevelInfoLayer) {
 		Ref<LevelInfoLayer> self = this;
 		Ref<CCObject> button = sender;
 
+		std::string text = confirm->text;
+		if (confirm->bestPercent) {
+			int best = m_level->m_normalPercent.value();
+			text = best >= 100
+				? "are you sure you wanna play this level because it's pretty hard"
+				: fmt::format("are you sure you wanna play this level because you can't even get past {}% in this level", best);
+		}
+
 		createQuickPopup(
 			confirm->title,
-			confirm->text,
+			text,
 			"No",
 			"Yes",
 			// Runs when the popup closes. yes is true only for the Yes button;
