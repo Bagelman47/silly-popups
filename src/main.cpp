@@ -196,6 +196,18 @@ static constexpr LevelConfirm LEVEL_CONFIRMS[] = {
 	// "Mountain King" by Funny Game
 	{ 39387387, "idk lmfao",
 		"bro this level is free are you sure you wanna play it?" },
+	// "Bloodbath" by Riot
+	{ 10565740, "idk lmfao",
+		"are you sure you wanna play this because you are NOT beating it vro" },
+	// "GRIEF" by IcEDCave
+	{ 149992717, "idk lmfao",
+		"are you sure you wanna play this cause you wouldn't beat this not even in a million years"},
+	// "Society" by Neomarbilan
+	{ 127323087, "idk lmfao",
+		"do you actually think you are beating ts vro"},
+	// "Artemis 13" by mvngo
+	{ 148598469, "idk lmfao",
+		"do you actually think you are beating a top 2"},
 };
 
 static LevelConfirm const* findLevelConfirm(int levelID) {
