@@ -67,10 +67,10 @@ vcpkg_installed/
 Testing/
 .cache/
 
-# geode stuff
+# Geode stuff
 *.geode
 
-# windows system files
+# Windows system files
 [Dd]esktop.ini
 [Tt]humbs.db
 
@@ -80,6 +80,13 @@ Testing/
 .LSOverride
 ._*
 
-# unneeded VS/VS Code files
+# Unneeded VS/VS Code files
 .vs/
 .vscode/
+
+# Linux system files
+*~
+.directory
+.Trash-*
+.fuse_hidden*
+.nfs*
