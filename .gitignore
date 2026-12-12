@@ -79,3 +79,7 @@ Testing/
 .AppleDouble
 .LSOverride
 ._*
+
+# unneeded VS/VS Code files
+.vs/
+.vscode/
