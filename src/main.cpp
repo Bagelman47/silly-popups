@@ -208,6 +208,9 @@ static constexpr LevelConfirm LEVEL_CONFIRMS[] = {
 	// "Artemis 13" by mvngo
 	{ 148598469, "idk lmfao",
 		"do you actually think you are beating a top 2"},
+	// "Slaughterhouse" by IcEDCave
+	{ 27690100, "idk lmfao",
+		"are you sure you wanna play this level because you can't even get past 5% in this level"},
 };
 
 static LevelConfirm const* findLevelConfirm(int levelID) {
